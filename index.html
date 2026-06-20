@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gizlilik Politikası — Sudoku Vindex</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #07101F;
+      color: #E2E8F0;
+      line-height: 1.7;
+      padding: 0 16px 64px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #101838 0%, #07101F 100%);
+      border-bottom: 1px solid rgba(91,120,255,0.2);
+      padding: 48px 24px 40px;
+      text-align: center;
+    }
+
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 12px;
+    }
+
+    .logo-icon {
+      width: 56px; height: 56px;
+      background: linear-gradient(135deg, #5B78FF, #3a5ccc);
+      border-radius: 14px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 28px;
+    }
+
+    .logo-text {
+      font-size: 26px;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      color: rgba(226,232,240,0.55);
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .container {
+      max-width: 740px;
+      margin: 48px auto 0;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(91,120,255,0.15);
+      color: #7B9BFF;
+      border: 1px solid rgba(91,120,255,0.3);
+      border-radius: 20px;
+      padding: 4px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+    }
+
+    h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin: 40px 0 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+
+    h2:first-of-type { margin-top: 0; }
+
+    p { color: rgba(226,232,240,0.75); margin-bottom: 12px; font-size: 15px; }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 12px;
+    }
+
+    ul li {
+      color: rgba(226,232,240,0.75);
+      font-size: 15px;
+      padding: 6px 0 6px 22px;
+      position: relative;
+    }
+
+    ul li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: #5B78FF;
+      font-weight: 700;
+    }
+
+    .highlight-box {
+      background: rgba(91,120,255,0.08);
+      border: 1px solid rgba(91,120,255,0.2);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+
+    .highlight-box p {
+      margin: 0;
+      font-size: 15px;
+    }
+
+    .no-collect {
+      background: rgba(24,200,110,0.07);
+      border-color: rgba(24,200,110,0.2);
+    }
+
+    .no-collect p { color: rgba(180,240,210,0.85); }
+
+    a { color: #7B9BFF; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .contact-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 12px;
+      padding: 20px 24px;
+      margin-top: 16px;
+    }
+
+    .contact-card p { margin: 0; font-size: 15px; }
+
+    .lang-switch {
+      text-align: center;
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+
+    .lang-switch a {
+      color: rgba(226,232,240,0.4);
+      font-size: 13px;
+      margin: 0 8px;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      color: rgba(226,232,240,0.25);
+      font-size: 12px;
+    }
+
+    /* English section */
+    #en { display: none; }
+    #en.active, #tr.active { display: block; }
+    #tr { display: block; }
+
+    .lang-btn {
+      background: rgba(91,120,255,0.15);
+      border: 1px solid rgba(91,120,255,0.3);
+      color: #7B9BFF;
+      border-radius: 8px;
+      padding: 6px 18px;
+      font-size: 13px;
+      cursor: pointer;
+      margin: 0 4px;
+    }
+    .lang-btn.active { background: #5B78FF; color: #fff; border-color: #5B78FF; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">♟</div>
+    <span class="logo-text">Sudoku Vindex</span>
+  </div>
+  <p>Son güncelleme: 20 Haziran 2026 &nbsp;·&nbsp; Last updated: June 20, 2026</p>
+</header>
+
+<div class="container">
+
+  <div style="text-align:center; margin-bottom: 32px; margin-top: 8px;">
+    <button class="lang-btn active" onclick="showLang('tr', this)">Türkçe</button>
+    <button class="lang-btn" onclick="showLang('en', this)">English</button>
+  </div>
+
+  <!-- TURKISH -->
+  <div id="tr">
+    <div class="badge">Gizlilik Politikası</div>
+
+    <div class="highlight-box no-collect">
+      <p>Sudoku Vindex hiçbir kişisel veri toplamaz, sunucuya göndermez veya üçüncü taraflarla paylaşmaz. Tüm veriler yalnızca cihazınızda saklanır.</p>
+    </div>
+
+    <h2>1. Toplanan Veriler</h2>
+    <p>Sudoku Vindex aşağıdaki verileri yalnızca cihazınızda yerel olarak saklar:</p>
+    <ul>
+      <li>Oyun istatistikleri (tamamlanan oyun sayısı, en iyi süreler)</li>
+      <li>Günlük seri ve hedef bilgisi</li>
+      <li>Uygulama ayarları (zorluk tercihi, timer gizle vb.)</li>
+      <li>Yarım kalan oyun durumu</li>
+    </ul>
+    <p>Bu veriler <strong>yalnızca cihazınızda</strong> tutulur ve herhangi bir sunucuya gönderilmez.</p>
+
+    <h2>2. Toplanmayan Veriler</h2>
+    <ul>
+      <li>Ad, e-posta veya kimlik bilgisi</li>
+      <li>Konum verisi</li>
+      <li>Cihaz tanımlayıcıları (IDFA, IDFV vb.)</li>
+      <li>Kullanım analitiği veya kilitlenme raporları</li>
+      <li>Reklam verisi</li>
+    </ul>
+
+    <h2>3. İnternet Bağlantısı</h2>
+    <p>Sudoku Vindex tamamen çevrimdışı çalışır. Uygulama herhangi bir ağ isteği göndermez; internet bağlantısı gerektirmez.</p>
+
+    <h2>4. Üçüncü Taraf Hizmetler</h2>
+    <p>Uygulama; reklam ağı, analitik SDK, sosyal medya entegrasyonu veya herhangi bir üçüncü taraf veri toplama hizmeti içermez.</p>
+
+    <h2>5. Çocukların Gizliliği</h2>
+    <p>Sudoku Vindex kişisel veri toplamadığından, 13 yaşın altındaki kullanıcılar için de güvenle kullanılabilir.</p>
+
+    <h2>6. Veri Silme</h2>
+    <p>Uygulamayı cihazınızdan kaldırdığınızda tüm yerel veriler otomatik olarak silinir. Ayrıca Ayarlar ekranından oyun verilerini sıfırlayabilirsiniz.</p>
+
+    <h2>7. Politika Güncellemeleri</h2>
+    <p>Bu politika gerektiğinde güncellenebilir. Değişiklikler bu sayfada yayınlanır. Uygulamayı kullanmaya devam etmeniz güncel politikayı kabul ettiğiniz anlamına gelir.</p>
+
+    <h2>8. İletişim</h2>
+    <p>Gizlilik ile ilgili sorularınız için:</p>
+    <div class="contact-card">
+      <p>📧 <a href="mailto:saidatmacaaa98@gmail.com">saidatmacaaa98@gmail.com</a></p>
+    </div>
+  </div>
+
+  <!-- ENGLISH -->
+  <div id="en">
+    <div class="badge">Privacy Policy</div>
+
+    <div class="highlight-box no-collect">
+      <p>Sudoku Vindex does not collect, transmit, or share any personal data. All data is stored locally on your device only.</p>
+    </div>
+
+    <h2>1. Data We Store</h2>
+    <p>Sudoku Vindex stores the following data locally on your device only:</p>
+    <ul>
+      <li>Game statistics (completed games, best times per difficulty)</li>
+      <li>Daily streak and goal progress</li>
+      <li>App settings (difficulty preference, timer visibility, etc.)</li>
+      <li>In-progress game state</li>
+    </ul>
+    <p>This data is stored <strong>only on your device</strong> and is never transmitted to any server.</p>
+
+    <h2>2. Data We Do Not Collect</h2>
+    <ul>
+      <li>Name, email, or any personal identifiers</li>
+      <li>Location data</li>
+      <li>Device identifiers (IDFA, IDFV, etc.)</li>
+      <li>Usage analytics or crash reports</li>
+      <li>Advertising data</li>
+    </ul>
+
+    <h2>3. Internet Access</h2>
+    <p>Sudoku Vindex works entirely offline. The app makes no network requests and does not require an internet connection.</p>
+
+    <h2>4. Third-Party Services</h2>
+    <p>The app contains no advertising networks, analytics SDKs, social media integrations, or any third-party data collection services.</p>
+
+    <h2>5. Children's Privacy</h2>
+    <p>Since Sudoku Vindex does not collect any personal data, it is safe for users of all ages, including children under 13.</p>
+
+    <h2>6. Data Deletion</h2>
+    <p>Uninstalling the app permanently deletes all locally stored data. You can also reset your game data from the Settings screen at any time.</p>
+
+    <h2>7. Policy Updates</h2>
+    <p>This policy may be updated from time to time. Changes will be posted on this page. Continued use of the app constitutes acceptance of the updated policy.</p>
+
+    <h2>8. Contact</h2>
+    <p>For privacy-related questions:</p>
+    <div class="contact-card">
+      <p>📧 <a href="mailto:saidatmacaaa98@gmail.com">saidatmacaaa98@gmail.com</a></p>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Sudoku Vindex · Tüm hakları saklıdır</p>
+  </footer>
+
+</div>
+
+<script>
+  function showLang(lang, btn) {
+    document.getElementById('tr').style.display = lang === 'tr' ? 'block' : 'none';
+    document.getElementById('en').style.display = lang === 'en' ? 'block' : 'none';
+    document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+</script>
+
+</body>
+</html>
